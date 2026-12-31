@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Research</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+  <div class="research-layout">
+
+    <div class="card">
+      <h2 id="researchTitle"></h2>
+
+      <h3>Progress</h3>
+      <progress id="progressBar" value="0" max="100"></progress>
+      <div id="progressText">0%</div>
+
+      <h3>To-Do List</h3>
+      <input id="todoInput" placeholder="New task" />
+      <button id="addTodo">Add Task</button>
+
+      <ul id="todoList"></ul>
+    </div>
+
+    <div class="card">
+      <h3>References</h3>
+
+      <input id="author" placeholder="Author" />
+<input
+  id="year"
+  type="number"
+  placeholder="Year (e.g. 2023)"
+  min="1900"
+  max="2100"
+/>
+      <input id="title" placeholder="Title" />
+      <input id="link" placeholder="Link" />
+
+      <select id="style">
+        <option value="apa">APA</option>
+        <option value="ieee">IEEE</option>
+      </select>
+
+      <button id="addRef">Add Reference</button>
+
+      <ul id="refList"></ul>
+
+      <br />
+<a href="dashboard.html" class="back-btn">
+  ← Back to Dashboard
+</a>
+    </div>
+
+  </div>
+
+  <script src="js/research.js"></script>
+</body>
+</html>
