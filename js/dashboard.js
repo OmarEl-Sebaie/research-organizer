@@ -13,17 +13,27 @@ function renderResearches() {
   list.innerHTML = "";
   researches.forEach((r, index) => {
     const li = document.createElement("li");
-    li.innerHTML = `
-      <a href="research.html?id=${index}">
-        ${r.title}
-      </a>
-    `;
+    const link = document.createElement("a");
+    link.href = `research.html?id=${index}`;
+    link.textContent = r.title; // textContent never runs HTML
+
+    const delBtn = document.createElement("button");
+    delBtn.textContent = "Delete";
+    delBtn.className = "small-btn danger";
+    delBtn.onclick = () => {
+      if (!confirm(`Delete "${r.title}" and all its tasks and references?`)) return;
+      researches.splice(index, 1);
+      localStorage.setItem(key, JSON.stringify(researches));
+      renderResearches();
+    };
+
+    li.append(link, delBtn);
     list.appendChild(li);
   });
 }
 
 addBtn.onclick = function () {
-  const title = prompt("Research title:");
+  const title = prompt("Research title:")?.trim();
   if (!title) return;
 
   researches.push({

@@ -8,6 +8,8 @@ const key = `researches_${user.email}`;
 let researches = JSON.parse(localStorage.getItem(key)) || [];
 let research = researches[id];
 
+if (!research) window.location.replace("dashboard.html");
+
 document.getElementById("researchTitle").innerText = research.title;
 
 const todoList = document.getElementById("todoList");
@@ -44,8 +46,8 @@ function renderTodos() {
     editBtn.className = "small-btn";
     editBtn.onclick = () => {
       const newText = prompt("Edit task:", t.text);
-      if (newText) {
-        t.text = newText;
+      if (newText?.trim()) {
+        t.text = newText.trim();
         save();
       }
     };
@@ -72,17 +74,20 @@ function renderTodos() {
 }
 
 document.getElementById("addTodo").onclick = () => {
-  if (!todoInput.value) return;
-  research.todos.push({ text: todoInput.value, done: false });
+  if (!todoInput.value.trim()) return;
+  research.todos.push({ text: todoInput.value.trim(), done: false });
   todoInput.value = "";
   save();
 };
 
-function formatRef(ref) {
+// Basic web-source format. The author name is used exactly as typed.
+function formatRef(ref, number) {
   if (ref.style === "apa") {
-    return `${ref.author} (${ref.year}). ${ref.title}. ${ref.link}`;
+    const link = ref.link ? ` ${ref.link}` : "";
+    return `${ref.author} (${ref.year}). ${ref.title}.${link}`;
   }
-  return `[${ref.year}] ${ref.author}, "${ref.title}", ${ref.link}`;
+  const link = ref.link ? ` [Online]. Available: ${ref.link}` : "";
+  return `[${number}] ${ref.author}, "${ref.title}," ${ref.year}.${link}`;
 }
 
 function renderRefs() {
@@ -92,7 +97,15 @@ function renderRefs() {
     const li = document.createElement("li");
 
     const text = document.createElement("span");
-    text.innerText = formatRef(ref);
+    text.innerText = formatRef(ref, index + 1);
+
+    const copyBtn = document.createElement("button");
+    copyBtn.innerText = "Copy";
+    copyBtn.className = "small-btn";
+    copyBtn.onclick = async () => {
+      await navigator.clipboard.writeText(text.innerText);
+      copyBtn.innerText = "Copied";
+    };
 
     const delBtn = document.createElement("button");
     delBtn.innerText = "Delete";
@@ -102,7 +115,7 @@ function renderRefs() {
       save();
     };
 
-    li.append(text, delBtn);
+    li.append(text, copyBtn, delBtn);
     refList.appendChild(li);
   });
 }
@@ -111,7 +124,7 @@ document.getElementById("addRef").onclick = () => {
   const yearValue = year.value.trim();
   const currentYear = new Date().getFullYear();
 
-  if (!author.value || !title.value) {
+  if (!author.value.trim() || !title.value.trim()) {
     alert("Author and Title are required");
     return;
   }
